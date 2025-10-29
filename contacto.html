@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Tu Localito Ecológico</title>
+  <link rel="icon" type="image/jpg" href="img/logo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====================== HEADER ====================== -->
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="img/logo.jpg" alt="Logo Tu Localito Ecológico" class="logo" />
+      <h1>Tu Localito Ecológico</h1>
+    </div>
+    <nav id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="preguntas.html">Preguntas</a>
+      <a href="contacto.html" class="active">Contacto</a>
+      <a href="login.html" id="nav-login">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <!-- ====================== CONTENIDO PRINCIPAL ====================== -->
+  <main>
+    <section id="contacto">
+      <h2>📩 Contáctanos</h2>
+      <p>¿Tienes dudas o comentarios? Envíanos un mensaje y te responderemos lo antes posible.</p>
+
+      <form id="formContacto" class="formulario-contacto">
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" id="correo" name="correo" required>
+
+        <label for="asunto">Asunto:</label>
+        <input type="text" id="asunto" name="asunto" required>
+
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+        <button type="submit">Enviar mensaje</button>
+      </form>
+
+      <div id="confirmacion" class="confirmacion is-hidden">✅ ¡Gracias! Tu mensaje ha sido enviado.</div>
+    </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer>
+    <p>© 2025 Tu Localito Ecológico — Todos los derechos reservados</p>
+  </footer>
+
+  <!-- ====================== SCRIPT ====================== -->
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHeaderAuth();
+
+      // Simulación de envío de formulario
+      const form = document.getElementById("formContacto");
+      const confirmacion = document.getElementById("confirmacion");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        confirmacion.classList.remove("is-hidden");
+        form.reset();
+        setTimeout(() => confirmacion.classList.add("is-hidden"), 4000);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu Localito Ecológico | Sitio Oficial</title>
+  <link rel="icon" type="image/jpg" href="img/logo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====================== HEADER ====================== -->
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="img/logo.jpg" alt="Logo" class="logo">
+      <h1>Tu Localito Ecológico</h1>
+    </div>
+    <nav id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html" class="active">Tienda</a>
+      <a href="preguntas.html">Preguntas</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="login.html" id="nav-login">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <!-- ====================== CONTENIDO PRINCIPAL ====================== -->
+  <main>
+    <!-- Sección de catálogo de productos -->
+    <section>
+      <h2>🛍️ Catálogo de Productos</h2>
+      <div id="productos" class="grid-productos">
+        <!-- Los productos se insertan automáticamente desde script.js -->
+      </div>
+    </section>
+
+    <!-- Sección del carrito -->
+    <section>
+      <h2>🛒 Tu Carrito</h2>
+      <div id="carrito"></div>
+      <p id="total"></p>
+      <button id="finalizar">Finalizar compra</button>
+    </section>
+
+    <!-- Mensaje flotante de bienvenida -->
+    <div id="welcomeCard" class="welcome-card is-hidden"></div>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer>
+    <p>© 2025 Tu Localito Ecológico — Todos los derechos reservados</p>
+  </footer>
+
+  <!-- ====================== SCRIPT ====================== -->
+  <script src="script.js"></script>
+  <script>
+    // Renderizar sesión activa en el menú
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHeaderAuth();
+      mostrarMensajeBienvenida();
+    });
+
+    // Mostrar mensaje de bienvenida solo una vez después del login
+    function mostrarMensajeBienvenida() {
+      const session = getSession();
+      const mostrado = sessionStorage.getItem("welcome_shown");
+      if (session && !mostrado) {
+        const card = document.getElementById("welcomeCard");
+        card.textContent = `Bienvenido, ${session.name} (${session.role === "admin" ? "Administrador" : "Comprador"})`;
+        card.classList.remove("is-hidden");
+        card.classList.add("show");
+
+        // Ocultar después de 4 segundos
+        setTimeout(() => {
+          card.classList.remove("show");
+          card.classList.add("fade-out");
+          setTimeout(() => card.classList.add("is-hidden"), 500);
+        }, 4000);
+
+        sessionStorage.setItem("welcome_shown", "true");
+      }
+    }
+  </script>
+</body>
+</html>

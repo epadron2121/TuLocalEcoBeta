@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración | Tu Localito Ecológico</title>
+  <link rel="icon" type="image/jpg" href="img/logo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====================== HEADER ====================== -->
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="img/logo.jpg" alt="Logo Tu Localito Ecológico" class="logo" />
+      <h1>Tu Localito Ecológico</h1>
+    </div>
+    <nav id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="preguntas.html">Preguntas</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="login.html" id="nav-login">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <!-- ====================== CONTENIDO PRINCIPAL ====================== -->
+  <main>
+    <section id="admin">
+      <h2>⚙️ Panel de Administración</h2>
+      <p>Desde aquí puedes visualizar los productos disponibles en la tienda.</p>
+
+      <div id="adminProductos" class="grid-productos"></div>
+    </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer>
+    <p>© 2025 Tu Localito Ecológico — Todos los derechos reservados</p>
+  </footer>
+
+  <!-- ====================== SCRIPT ====================== -->
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHeaderAuth();
+
+      const session = getSession();
+      if (!session || session.role !== "admin") {
+        alert("⚠️ Acceso restringido. Solo el administrador puede entrar aquí.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Renderiza los productos como vista administrativa
+      const contenedor = document.getElementById("adminProductos");
+      const productos = getProductos();
+
+      productos.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "producto admin-view";
+        card.innerHTML = `
+          <img src="${p.imagen}" alt="${p.nombre}" />
+          <h3>${p.nombre}</h3>
+          <p>${p.descripcion}</p>
+          <p><strong>Precio:</strong> $${p.precio}</p>
+        `;
+        contenedor.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

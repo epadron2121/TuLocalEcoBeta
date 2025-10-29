@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preguntas Frecuentes | Tu Localito Ecológico</title>
+  <link rel="icon" type="image/jpg" href="img/logo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====================== HEADER ====================== -->
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="img/logo.jpg" alt="Logo Tu Localito Ecológico" class="logo" />
+      <h1>Tu Localito Ecológico</h1>
+    </div>
+    <nav id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="preguntas.html" class="active">Preguntas</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="login.html" id="nav-login">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <!-- ====================== CONTENIDO PRINCIPAL ====================== -->
+  <main>
+    <section id="faq">
+      <h2>❓ Preguntas Frecuentes</h2>
+      <p>Encuentra aquí las respuestas a las preguntas más comunes sobre nuestros productos y servicios.</p>
+
+      <div class="faq-search">
+        <input type="text" id="buscarPregunta" placeholder="Buscar pregunta..." />
+      </div>
+
+      <div id="faqList" class="faq-list">
+        <details>
+          <summary>¿Qué tipo de productos ofrecen?</summary>
+          <p>Ofrecemos productos ecológicos, reciclables y biodegradables, como utensilios, empaques y artículos de uso diario.</p>
+        </details>
+
+        <details>
+          <summary>¿Dónde se encuentran ubicados?</summary>
+          <p>Nuestra tienda se encuentra en Guadalajara, Jalisco. También realizamos envíos a toda la República Mexicana.</p>
+        </details>
+
+        <details>
+          <summary>¿Cómo puedo realizar un pedido?</summary>
+          <p>Puedes comprar directamente desde la <a href="tienda.html">tienda en línea</a> y añadir los productos a tu carrito.</p>
+        </details>
+
+        <details>
+          <summary>¿Aceptan devoluciones?</summary>
+          <p>Sí, aceptamos devoluciones dentro de los primeros 7 días naturales después de recibir el producto, siempre que esté en buenas condiciones.</p>
+        </details>
+
+        <details>
+          <summary>¿Qué métodos de pago aceptan?</summary>
+          <p>Actualmente aceptamos pagos con tarjeta de crédito, débito y transferencias bancarias. Las compras simuladas no requieren pago real.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer>
+    <p>© 2025 Tu Localito Ecológico — Todos los derechos reservados</p>
+  </footer>
+
+  <!-- ====================== SCRIPT ====================== -->
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHeaderAuth();
+
+      const buscar = document.getElementById("buscarPregunta");
+      const preguntas = document.querySelectorAll("#faqList details");
+
+      buscar.addEventListener("input", () => {
+        const texto = buscar.value.toLowerCase();
+        preguntas.forEach(det => {
+          const match = det.textContent.toLowerCase().includes(texto);
+          det.style.display = match ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

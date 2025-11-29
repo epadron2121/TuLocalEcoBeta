@@ -10,18 +10,19 @@
 <body>
   <!-- ====================== HEADER ====================== -->
   <header class="main-header">
-    <div class="logo-container">
-      <img src="img/logo.jpg" alt="Logo Tu Localito Ecológico" class="logo" />
-      <h1>Tu Localito Ecológico</h1>
-    </div>
-    <nav id="main-nav">
-      <a href="index.html">Inicio</a>
-      <a href="tienda.html">Tienda</a>
-      <a href="preguntas.html">Preguntas</a>
-      <a href="contacto.html">Contacto</a>
-      <a href="login.html" id="nav-login">Iniciar sesión</a>
-    </nav>
-  </header>
+  <a href="index.html" class="logo-container">
+    <img src="img/logo.jpg" alt="Logo Tu Localito Ecológico" class="logo" />
+    <h1>Tu Localito Ecológico</h1>
+  </a>
+  <nav id="main-nav">
+    <a href="tienda.html">Tienda</a>
+    <a href="preguntas.html">Preguntas</a>
+    <a href="ubicacion.html">Ubicación</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="login.html" id="nav-login">Iniciar sesión</a>
+  </nav>
+</header>
+
 
   <!-- ====================== CONTENIDO PRINCIPAL ====================== -->
   <main>
@@ -34,39 +35,52 @@
   </main>
 
   <!-- ====================== FOOTER ====================== -->
-  <footer>
-    <p>© 2025 Tu Localito Ecológico — Todos los derechos reservados</p>
-  </footer>
+  <footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-column">
+      <h3>Tu Localito Ecológico</h3>
+      <p>
+        Promovemos el consumo responsable, los productos sostenibles y el apoyo a productores locales.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Síguenos</h3>
+      <div class="social-sprites">
+        <a href="https://www.facebook.com/TuLocalitoEcologico" class="icon-sprite icon-fb" aria-label="Facebook">Facebook</a>
+        <a href="https://www.instagram.com/tulocalitoecologico/?hl=es" class="icon-sprite icon-ig" aria-label="Instagram">Instagram</a>
+        <a href="https://www.tiktok.com/@TuLocalitoEcologico" class="icon-sprite icon-tiktok" aria-label="TikTok">TikTok</a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Calificar la página</h3>
+      <form id="ratingForm">
+        <label for="rating">Tu calificación:</label>
+        <select id="rating" required>
+          <option value="">Selecciona...</option>
+          <option value="5">5 - Excelente</option>
+          <option value="4">4 - Muy buena</option>
+          <option value="3">3 - Buena</option>
+          <option value="2">2 - Regular</option>
+          <option value="1">1 - Mala</option>
+        </select>
+
+        <label for="ratingComment">Comentario opcional:</label>
+        <textarea id="ratingComment" rows="3" placeholder="Cuéntanos qué te pareció la página..."></textarea>
+
+        <button type="submit">Enviar calificación</button>
+        <p id="ratingThanks" class="small is-hidden">✅ ¡Gracias por calificar la página!</p>
+        <p id="ratingAverage" class="small"></p>
+      </form>
+    </div>
+  </div>
+
+  <p class="footer-copy">© 2025 Tu Localito Ecológico — Todos los derechos reservados</p>
+</footer>
+
 
   <!-- ====================== SCRIPT ====================== -->
   <script src="script.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      renderHeaderAuth();
-
-      const session = getSession();
-      if (!session || session.role !== "admin") {
-        alert("⚠️ Acceso restringido. Solo el administrador puede entrar aquí.");
-        window.location.href = "login.html";
-        return;
-      }
-
-      // Renderiza los productos como vista administrativa
-      const contenedor = document.getElementById("adminProductos");
-      const productos = getProductos();
-
-      productos.forEach(p => {
-        const card = document.createElement("div");
-        card.className = "producto admin-view";
-        card.innerHTML = `
-          <img src="${p.imagen}" alt="${p.nombre}" />
-          <h3>${p.nombre}</h3>
-          <p>${p.descripcion}</p>
-          <p><strong>Precio:</strong> $${p.precio}</p>
-        `;
-        contenedor.appendChild(card);
-      });
-    });
-  </script>
 </body>
 </html>

@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu Localito Ecológico | Sitio Oficial</title>
+  <title>Tu Localito Ecológico | Tienda</title>
   <link rel="icon" type="image/jpg" href="img/logo.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- ====================== HEADER ====================== -->
   <header class="main-header">
-    <div class="logo-container">
+    <a href="index.html" class="logo-container">
       <img src="img/logo.jpg" alt="Logo" class="logo">
       <h1>Tu Localito Ecológico</h1>
-    </div>
+    </a>
     <nav id="main-nav">
-      <a href="index.html">Inicio</a>
       <a href="tienda.html" class="active">Tienda</a>
       <a href="preguntas.html">Preguntas</a>
+      <a href="ubicacion.html">Ubicación</a>
       <a href="contacto.html">Contacto</a>
       <a href="login.html" id="nav-login">Iniciar sesión</a>
     </nav>
@@ -45,40 +45,52 @@
     <div id="welcomeCard" class="welcome-card is-hidden"></div>
   </main>
 
+  <!-- Indicador flotante de carrito -->
+  <div id="cartBadge" class="cart-badge is-hidden"></div>
+  <div id="cartToast" class="cart-toast is-hidden">Producto agregado al carrito</div>
+
   <!-- ====================== FOOTER ====================== -->
-  <footer>
-    <p>© 2025 Tu Localito Ecológico — Todos los derechos reservados</p>
+  <!-- (footer global) -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>Tu Localito Ecológico</h3>
+        <p>
+          Promovemos el consumo responsable, los productos sostenibles y el apoyo a productores locales.
+        </p>
+      </div>
+      <div class="footer-column">
+        <h3>Síguenos</h3>
+        <div class="social-sprites">
+        <a href="https://www.facebook.com/TuLocalitoEcologico" class="icon-sprite icon-fb" aria-label="Facebook">Facebook</a>
+        <a href="https://www.instagram.com/tulocalitoecologico/?hl=es" class="icon-sprite icon-ig" aria-label="Instagram">Instagram</a>
+        <a href="https://www.tiktok.com/@TuLocalitoEcologico" class="icon-sprite icon-tiktok" aria-label="TikTok">TikTok</a>
+      </div>
+      </div>
+      <div class="footer-column">
+        <h3>Calificar la página</h3>
+        <form id="ratingForm">
+          <label for="rating">Tu calificación:</label>
+          <select id="rating" required>
+            <option value="">Selecciona...</option>
+            <option value="5">5 - Excelente</option>
+            <option value="4">4 - Muy buena</option>
+            <option value="3">3 - Buena</option>
+            <option value="2">2 - Regular</option>
+            <option value="1">1 - Mala</option>
+          </select>
+          <label for="ratingComment">Comentario opcional:</label>
+          <textarea id="ratingComment" rows="3"></textarea>
+          <button type="submit">Enviar calificación</button>
+          <p id="ratingThanks" class="small is-hidden">✅ ¡Gracias por calificar la página!</p>
+          <p id="ratingAverage" class="small"></p>
+        </form>
+      </div>
+    </div>
+    <p class="footer-copy">© 2025 Tu Localito Ecológico — Todos los derechos reservados</p>
   </footer>
 
   <!-- ====================== SCRIPT ====================== -->
   <script src="script.js"></script>
-  <script>
-    // Renderizar sesión activa en el menú
-    document.addEventListener("DOMContentLoaded", () => {
-      renderHeaderAuth();
-      mostrarMensajeBienvenida();
-    });
-
-    // Mostrar mensaje de bienvenida solo una vez después del login
-    function mostrarMensajeBienvenida() {
-      const session = getSession();
-      const mostrado = sessionStorage.getItem("welcome_shown");
-      if (session && !mostrado) {
-        const card = document.getElementById("welcomeCard");
-        card.textContent = `Bienvenido, ${session.name} (${session.role === "admin" ? "Administrador" : "Comprador"})`;
-        card.classList.remove("is-hidden");
-        card.classList.add("show");
-
-        // Ocultar después de 4 segundos
-        setTimeout(() => {
-          card.classList.remove("show");
-          card.classList.add("fade-out");
-          setTimeout(() => card.classList.add("is-hidden"), 500);
-        }, 4000);
-
-        sessionStorage.setItem("welcome_shown", "true");
-      }
-    }
-  </script>
 </body>
 </html>
